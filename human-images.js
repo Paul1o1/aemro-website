@@ -175,9 +175,16 @@
   }
 
   function injectHomepageImages() {
-    // 1. Hero: prominent friendly showcase right inside #hero
+    // 1. Hero: prominent friendly showcase right inside #hero, and hide the crowding empty iframe box
     var hero = document.getElementById("hero");
     if (hero && !hero.querySelector(".human-hero-showcase")) {
+      var demoFrame = hero.querySelector('iframe[src*="hero/demo.html"]');
+      if (demoFrame) {
+        var wrapper = demoFrame.closest(".relative.mx-auto, .mt-10, .mt-12, .mt-14") || demoFrame.parentElement.parentElement;
+        if (wrapper && wrapper !== hero) {
+          wrapper.style.display = "none";
+        }
+      }
       var heroContainer = hero.querySelector(".wrap, .max-w-6xl, .max-w-5xl") || hero;
       var showcase = document.createElement("div");
       showcase.className = "human-hero-showcase";
@@ -199,12 +206,7 @@
         '    <span class="text-xs opacity-75">40+ ready-made business setups</span>' +
         "  </div>" +
         "</div>";
-      var firstSub = heroContainer.querySelector("p");
-      if (firstSub && firstSub.parentElement) {
-        firstSub.parentElement.appendChild(showcase);
-      } else {
-        heroContainer.appendChild(showcase);
-      }
+      heroContainer.appendChild(showcase);
     }
 
     // 2. #ways: photos on "Do it yourself" and "Done for you"
