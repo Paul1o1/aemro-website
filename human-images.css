@@ -1,11 +1,43 @@
-/* Clean framing for Pexels human photography on the original build */
-.human-hero-strip {
+/* Friendly, approachable framing for Pexels human photography across all pages */
+.human-hero-showcase {
+  max-width: 68rem;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.25rem;
+  align-items: stretch;
+  border-radius: 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 820px) {
+  .human-hero-showcase {
+    grid-template-columns: 1fr;
+  }
+}
+
+.human-hero-showcase-media {
+  position: relative;
+  min-height: 260px;
+}
+
+.human-hero-showcase-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.human-hero-showcase-copy {
+  padding: 1.5rem 1.75rem;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-  margin-top: 1.5rem;
+  text-align: left;
 }
 
 .human-hero-avatars {
@@ -14,13 +46,13 @@
 }
 
 .human-hero-avatars img {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(255, 255, 255, 0.9);
   margin-left: -10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .human-hero-avatars img:first-child {
@@ -29,11 +61,44 @@
 
 .human-card-photo {
   width: 100%;
-  height: 200px;
+  height: 210px;
   object-fit: cover;
-  border-radius: 0.85rem;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.9rem;
+  margin-bottom: 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+.human-story-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 2.25rem;
+}
+
+@media (max-width: 768px) {
+  .human-story-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.human-story-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.human-story-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.28);
+}
+
+.human-story-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
 }
 
 .industry-photo-grid {
@@ -43,7 +108,7 @@
   margin-bottom: 2rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .industry-photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -58,14 +123,14 @@
 .industry-photo-tile {
   border-radius: 1rem;
   overflow: hidden;
-  border: 1px solid rgba(128, 128, 128, 0.2);
+  border: 1px solid rgba(128, 128, 128, 0.22);
   background: rgba(255, 255, 255, 0.04);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .industry-photo-tile:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.3);
 }
 
 .industry-photo-tile img {
@@ -77,13 +142,13 @@
 
 .human-team-banner {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
   border-radius: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(128, 128, 128, 0.22);
   margin-bottom: 2rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 @media (max-width: 768px) {
@@ -94,7 +159,7 @@
 
 .human-team-banner img {
   width: 100%;
-  height: 260px;
+  height: 270px;
   object-fit: cover;
   display: block;
 }
@@ -102,7 +167,7 @@
 /* Subpage human photo banner */
 .human-subpage-banner {
   max-width: 72rem;
-  margin: 1.75rem auto 0;
+  margin: 2rem auto 0;
   padding: 0 1.25rem;
 }
 
@@ -114,7 +179,7 @@
   overflow: hidden;
   border: 1px solid rgba(128, 128, 128, 0.22);
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 768px) {
@@ -192,4 +257,3 @@
   filter: brightness(1.15);
   transform: translateY(-1px);
 }
-
